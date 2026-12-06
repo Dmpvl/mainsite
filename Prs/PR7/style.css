@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e8e4dc;
+    font-family: Georgia, serif;
+    padding: 20px;
+}
+
+.gift-card {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    min-height: 550px;
+    padding: 35px;
+    overflow: hidden;
+    text-align: center;
+    color: #fff8e7;
+    background: linear-gradient(145deg, #164b35, #092c20);
+    border: 5px solid #c9a34e;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px #0003;
+}
+
+.gift-card__decoration {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    color: #e6c76b;
+    font-size: 45px;
+    opacity: 0.7;
+}
+
+.gift-card__content {
+    position: relative;
+    z-index: 1;
+}
+
+.gift-card__subtitle {
+    margin-top: 20px;
+    color: #e6c76b;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.gift-card__title {
+    margin: 20px 0;
+    color: #f5d98b;
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.gift-card__icon {
+    margin: 20px 0;
+    font-size: 75px;
+}
+
+.gift-card__message {
+    margin: 25px 0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.gift-card__wish {
+    margin: 20px 0;
+    color: #f5d98b;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.gift-card__gift {
+    margin: 15px 0;
+    font-size: 45px;
+}
+
+.gift-card__signature {
+    margin-top: 20px;
+    font-size: 16px;
+    font-style: italic;
+}
+
+
+@media (max-width: 480px) {
+    .gift-card {
+        padding: 25px 18px;
+        min-height: auto;
+    }
+
+    .gift-card__title {
+        font-size: 29px;
+    }
+
+    .gift-card__message {
+        font-size: 16px;
+    }
+}
+
+/* Block */
+
+.gift-card--christmas {
+    background: linear-gradient(145deg, #164b35, #092c20);
+}
+
+.gift-card--featured {
+    border-width: 7px;
+    box-shadow: 0 15px 40px #0005;
+}
+
+/* Element */
+
+.gift-card__decoration--top {
+    top: 10px;
+    right: 20px;
+    color: #e6c76b;
+}
+
+.gift-card__subtitle--gold {
+    color: #e6c76b;
+    font-weight: bold;
+}
+
+.gift-card__title--large {
+    font-size: 40px;
+    text-shadow: 2px 2px 5px #0005;
+}
+
+.gift-card__icon--glowing {
+    filter: drop-shadow(0 0 12px #f5d98b);
+}
+
+.gift-card__message--spaced {
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+}
+
+.gift-card__wish--highlight {
+    color: #ffe29a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gift-card__gift--large {
+    font-size: 60px;
+}
+
+.gift-card__signature--italic {
+    font-style: italic;
+    color: #e6c76b;
+}

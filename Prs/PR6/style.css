@@ -1,0 +1,260 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #65c8ff,
+        #d2efff
+    );
+
+    animation: sky-cycle 20s linear infinite;
+}
+
+/* Ground */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 25%;
+
+    background: #65bd69;
+    animation: ground-cycle 20s linear infinite;
+}
+
+/* Sun */
+
+.sun {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+
+    background: #ffe66d;
+    box-shadow: 0 0 60px #ffe66d;
+
+    top: 12%;
+    right: 15%;
+
+    animation: sun-cycle 20s linear infinite;
+}
+
+/* Moon */
+
+.moon {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+
+    background: #f3f3e8;
+    box-shadow: 0 0 40px #ffffff;
+
+    top: 12%;
+    left: 15%;
+
+    opacity: 0;
+    animation: moon-cycle 20s linear infinite;
+}
+
+/* Stars */
+
+.stars {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(white 1px, transparent 2px),
+        radial-gradient(white 1px, transparent 2px);
+
+    background-size: 90px 90px, 130px 130px;
+    background-position: 10px 15px, 50px 40px;
+
+    opacity: 0;
+    animation: stars-cycle 20s linear infinite;
+}
+
+/* Vaporeon */
+
+.vaporeon {
+    position: absolute;
+    bottom: 24%;
+    left: 0;
+
+    width: 150px;
+    height: 130px;
+
+    animation: walk 20s linear infinite;
+}
+
+.vaporeon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    animation:
+        bounce 0.55s ease-in-out infinite,
+        direction 20s linear infinite,
+        brightness-cycle 20s linear infinite;
+}
+
+/* Movement */
+
+@keyframes walk {
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(calc(100vw - 150px));
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Walking bounce */
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-8px) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+/* Flip direction */
+
+@keyframes direction {
+    0%, 49.9% {
+        scale: 1 1;
+    }
+
+    50%, 100% {
+        scale: -1 1;
+    }
+}
+
+/* Bright during daytime, dark at night */
+
+@keyframes brightness-cycle {
+    0%, 100% {
+        filter: brightness(1.2);
+    }
+
+    50% {
+        filter: brightness(0.45);
+    }
+}
+
+/* Sky */
+
+@keyframes sky-cycle {
+    0%, 100% {
+        background: linear-gradient(
+            to bottom,
+            #65c8ff,
+            #d2efff
+        );
+    }
+
+    50% {
+        background: linear-gradient(
+            to bottom,
+            #080e2c,
+            #26365c
+        );
+    }
+}
+
+/* Ground */
+
+@keyframes ground-cycle {
+    0%, 100% {
+        background: #65bd69;
+    }
+
+    50% {
+        background: #172c26;
+    }
+}
+
+/* Sun */
+
+@keyframes sun-cycle {
+    0%, 40%, 100% {
+        opacity: 1;
+    }
+
+    50%, 90% {
+        opacity: 0;
+    }
+}
+
+/* Moon */
+
+@keyframes moon-cycle {
+    0%, 40%, 100% {
+        opacity: 0;
+    }
+
+    50%, 90% {
+        opacity: 1;
+    }
+}
+
+/* Stars */
+
+@keyframes stars-cycle {
+    0%, 40%, 100% {
+        opacity: 0;
+    }
+
+    50%, 90% {
+        opacity: 1;
+    }
+}
+
+/* Source credit */
+
+footer {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    z-index: 10;
+
+    color: white;
+    font-size: 12px;
+}
+
+footer a {
+    color: inherit;
+}
